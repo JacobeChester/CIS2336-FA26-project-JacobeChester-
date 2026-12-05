@@ -1,0 +1,16 @@
+{
+  "name": "uh-sugar-land-student-center",
+  "version": "1.0.0",
+  "description": "UH Sugar Land Student Center web app (CIS 2336 FA26) - static front-end plus Express room-booking API",
+  "main": "backend/app.js",
+  "scripts": {
+    "start": "node backend/app.js",
+    "test": "node --test backend/tests/"
+  },
+  "engines": { "node": ">=18" },
+  "author": "Jacobe Chester",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
