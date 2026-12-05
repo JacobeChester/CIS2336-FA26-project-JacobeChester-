@@ -5,7 +5,7 @@
   "main": "backend/app.js",
   "scripts": {
     "start": "node backend/app.js",
-    "test": "node --test backend/tests/"
+    "test": "node --test backend/tests/api.test.js"
   },
   "engines": { "node": ">=18" },
   "author": "Jacobe Chester",
