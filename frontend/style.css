@@ -1,0 +1,53 @@
+:root {
+  --red: #c8102e;
+  --dark: #1f1f1f;
+  --light: #f6f6f6;
+  --border: #d9d9d9;
+  --ok: #1b7a3a;
+  --err: #b00020;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: var(--dark); background: var(--light); line-height: 1.55; }
+header { background: var(--red); color: #fff; padding: 1rem 1.25rem; }
+header h1 { margin: 0 0 .5rem; font-size: 1.5rem; }
+nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+nav a { display: block; color: #fff; text-decoration: none; padding: .4rem .8rem; border-radius: 4px; border: 1px solid rgba(255,255,255,.5); }
+nav a:hover, nav a:focus { background: rgba(255,255,255,.2); }
+nav a.active { background: #fff; color: var(--red); font-weight: 600; }
+main { max-width: 960px; margin: 1.5rem auto; padding: 0 1.25rem; }
+section { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem; margin-bottom: 1.25rem; }
+h2 { margin-top: 0; color: var(--red); }
+footer { text-align: center; padding: 1.5rem; color: #666; font-size: .9rem; }
+a { color: var(--red); }
+.map-frame { width: 100%; height: 320px; border: 1px solid var(--border); border-radius: 6px; }
+
+/* FAQ accordion */
+.faq-item { border: 1px solid var(--border); border-radius: 6px; margin-bottom: .6rem; overflow: hidden; }
+.faq-question { width: 100%; text-align: left; background: #fafafa; border: 0; padding: .85rem 1rem; font: inherit; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; gap: 1rem; }
+.faq-question:hover, .faq-question:focus-visible { background: #f0e1e4; }
+.faq-question::after { content: "+"; font-size: 1.25rem; line-height: 1; }
+.faq-question[aria-expanded="true"]::after { content: "\2212"; }
+.faq-answer { padding: .85rem 1rem; border-top: 1px solid var(--border); }
+.faq-answer[hidden] { display: none; }
+
+/* Booking */
+.room-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .75rem; }
+.room-card { border: 1px solid var(--border); border-radius: 6px; padding: .75rem; background: #fafafa; }
+.room-card h3 { margin: 0 0 .25rem; font-size: 1rem; }
+.room-card p { margin: 0; font-size: .875rem; color: #555; }
+form .field { margin-bottom: .9rem; }
+label { display: block; font-weight: 600; margin-bottom: .25rem; }
+input, select, textarea { width: 100%; padding: .5rem; border: 1px solid #aaa; border-radius: 4px; font: inherit; }
+.row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .75rem; }
+button.primary { background: var(--red); color: #fff; border: 0; padding: .6rem 1.2rem; border-radius: 4px; font: inherit; font-weight: 600; cursor: pointer; }
+button.primary:disabled { opacity: .6; cursor: wait; }
+.msg { padding: .75rem 1rem; border-radius: 4px; margin: 0 0 1rem; }
+.msg.ok { background: #e6f4ea; color: var(--ok); border: 1px solid var(--ok); }
+.msg.error { background: #fdecea; color: var(--err); border: 1px solid var(--err); }
+.msg ul { margin: .25rem 0 0; padding-left: 1.2rem; }
+table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+th, td { border-bottom: 1px solid var(--border); padding: .5rem; text-align: left; }
+th { background: #fafafa; }
+.table-wrap { overflow-x: auto; }
+.prompt { background: #f3f3f3; border-left: 4px solid var(--red); padding: .75rem 1rem; white-space: pre-wrap; border-radius: 4px; }
+.hint { color: #666; font-size: .875rem; }

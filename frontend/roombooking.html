@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Room Booking | UH Sugar Land Student Center</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>UH Sugar Land Student Center</h1>
+    <nav id="main-nav" aria-label="Main navigation"></nav>
+  </header>
+  <main>
+    <section>
+      <h2>Our Rooms</h2>
+      <div class="room-grid" id="room-grid"></div>
+    </section>
+
+    <section>
+      <h2>Book a Room</h2>
+      <div id="message" class="msg" role="status" aria-live="polite" hidden></div>
+      <form id="booking-form" novalidate>
+        <div class="field">
+          <label for="roomId">Room</label>
+          <select id="roomId" name="roomId" required>
+            <option value="">Select a room&hellip;</option>
+          </select>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" maxlength="80" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="date">Date</label>
+            <input id="date" name="date" type="date" required>
+          </div>
+          <div class="field">
+            <label for="startTime">Start time</label>
+            <input id="startTime" name="startTime" type="time" min="08:00" max="22:00" required>
+          </div>
+          <div class="field">
+            <label for="endTime">End time</label>
+            <input id="endTime" name="endTime" type="time" min="08:00" max="22:00" required>
+          </div>
+          <div class="field">
+            <label for="attendees">Attendees</label>
+            <input id="attendees" name="attendees" type="number" min="1" step="1">
+          </div>
+        </div>
+        <div class="field">
+          <label for="purpose">Purpose (optional)</label>
+          <textarea id="purpose" name="purpose" rows="2" maxlength="200"></textarea>
+        </div>
+        <button type="submit" id="submit-btn" class="primary">Reserve room</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Current Bookings</h2>
+      <div class="field">
+        <label for="filterRoom">Show bookings for</label>
+        <select id="filterRoom"><option value="">All rooms</option></select>
+      </div>
+      <p id="no-bookings" class="hint">No bookings yet.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Room</th><th>Date</th><th>Time</th><th>Booked by</th><th>Purpose</th></tr></thead>
+          <tbody id="bookings-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>CIS 2336 FA26 class project by Jacobe Chester &bull; Not an official University of Houston website.</p>
+  </footer>
+</body>
+</html>
