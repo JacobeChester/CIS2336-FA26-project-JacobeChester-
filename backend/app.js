@@ -59,6 +59,12 @@ function todayLocal() {
   return `${n.getFullYear()}-${mm}-${dd}`;
 }
 
+/** Public view of a booking: the email address is only returned to the person who just created it. */
+function toPublic(b) {
+  const { email, ...rest } = b; // eslint-disable-line no-unused-vars
+  return rest;
+}
+
 /** Two bookings in the same room on the same date overlap if their ranges intersect. */
 function findConflict(roomId, date, start, end) {
   const s = toMinutes(start);
@@ -156,7 +162,8 @@ app.get('/api/bookings', (req, res) => {
   }
   const result = bookings
     .filter((b) => (room === undefined || b.roomId === room) && (date === undefined || b.date === date))
-    .sort((a, b) => a.date.localeCompare(b.date) || a.startTime.localeCompare(b.startTime));
+    .sort((a, b) => a.date.localeCompare(b.date) || a.startTime.localeCompare(b.startTime))
+    .map(toPublic);
   res.json(result);
 });
 
@@ -165,7 +172,7 @@ app.get('/api/bookings/:id', (req, res) => {
   const id = Number(req.params.id);
   const booking = bookings.find((b) => b.id === id);
   if (!booking) return res.status(404).json({ error: `Booking ${req.params.id} not found.` });
-  res.json(booking);
+  res.json(toPublic(booking));
 });
 
 // Create a booking.

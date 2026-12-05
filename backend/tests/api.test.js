@@ -145,3 +145,12 @@ test('GET /api/bookings/:id returns 404 for unknown id; unknown API path returns
   assert.equal(res.status, 404);
   assert.ok((await res.json()).error);
 });
+
+test('GET endpoints do not expose email addresses', async () => {
+  const created = await (await post(valid())).json();
+  assert.ok(created.email);                                   // creator sees their own email
+  const list = await (await fetch(`${base}/api/bookings`)).json();
+  assert.equal(list[0].email, undefined);
+  const one = await (await fetch(`${base}/api/bookings/${created.id}`)).json();
+  assert.equal(one.email, undefined);
+});
