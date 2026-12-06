@@ -27,38 +27,47 @@
           <select id="roomId" name="roomId" required>
             <option value="">Select a room&hellip;</option>
           </select>
+          <p class="field-error" id="err-roomId" role="alert"></p>
         </div>
         <div class="row">
           <div class="field">
             <label for="name">Your name</label>
-            <input id="name" name="name" type="text" maxlength="80" autocomplete="name" required>
+            <input id="name" name="name" type="text" maxlength="80" minlength="2" autocomplete="name" required>
+            <p class="field-error" id="err-name" role="alert"></p>
           </div>
           <div class="field">
             <label for="email">Email</label>
             <input id="email" name="email" type="email" autocomplete="email" required>
+            <p class="field-error" id="err-email" role="alert"></p>
           </div>
         </div>
         <div class="row">
           <div class="field">
             <label for="date">Date</label>
             <input id="date" name="date" type="date" required>
+            <p class="field-error" id="err-date" role="alert"></p>
           </div>
           <div class="field">
             <label for="startTime">Start time</label>
             <input id="startTime" name="startTime" type="time" min="08:00" max="22:00" required>
+            <p class="field-error" id="err-startTime" role="alert"></p>
           </div>
           <div class="field">
             <label for="endTime">End time</label>
             <input id="endTime" name="endTime" type="time" min="08:00" max="22:00" required>
+            <p class="field-error" id="err-endTime" role="alert"></p>
           </div>
           <div class="field">
             <label for="attendees">Attendees</label>
             <input id="attendees" name="attendees" type="number" min="1" step="1">
+            <p class="field-error" id="err-attendees" role="alert"></p>
           </div>
         </div>
+        <div id="availability" class="availability" aria-live="polite" hidden></div>
         <div class="field">
           <label for="purpose">Purpose (optional)</label>
           <textarea id="purpose" name="purpose" rows="2" maxlength="200"></textarea>
+          <p class="field-error" id="err-purpose" role="alert"></p>
         </div>
         <button type="submit" id="submit-btn" class="primary">Reserve room</button>
       </form>

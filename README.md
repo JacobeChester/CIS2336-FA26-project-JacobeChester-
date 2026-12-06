@@ -2,15 +2,15 @@
 
 A small full-stack web app for the University of Houston at Sugar Land Student Center, built for **CIS 2336 (Fall 2026)**.
 Visitors can read the FAQ and reserve rooms; a Node/Express back-end validates bookings, prevents double-booking, and
-stores them in memory.
+stores them in memory in a JavaScript object.
 
 **Author:** Jacobe Chester - [jccheste@cougarnet.uh.edu](mailto:jccheste@cougarnet.uh.edu)
 
 ## Features
 
-- **Home page** with a JavaScript-generated navigation menu, an embedded remote map, and Developer Contact details
+- **Home page** with a JavaScript-generated navigation menu (collapsible on phones), a remote campus image, an embedded OpenStreetMap map, and a Developer Contact section
 - **FAQ page** with 5 collapsible questions
-- **Room booking page** for 5 rooms: loads rooms from the API, submits bookings with `fetch`, shows validation and conflict errors, and lists current bookings (filterable by room)
+- **Room booking page** for 5 rooms: loads rooms from the API, validates each field in the browser with inline, accessible error messages, shows which times are already booked for the chosen room and date, submits with `fetch`, shows a confirmation or decline, and lists current bookings (filterable by room)
 - **Reference page** disclosing the AI tool and prompts used
 - **REST API** (Express) with input validation, conflict detection, and consistent JSON errors
 - **Automated tests** for the API using Node's built-in test runner (no extra packages)
@@ -61,7 +61,7 @@ npm test
 1. **Serves the front-end** from the `frontend/` folder with `express.static`.
 2. **Provides a JSON API** under `/api`.
 
-Bookings are stored in a plain in-memory array, as the project specifies. **Data is lost when the server restarts.**
+Bookings are stored in a plain JavaScript object in memory, as the project specifies: the keys are room ids and each value is that room's array of bookings (`{ "study-a": [...], "study-b": [...], ... }`). **Data is lost when the server restarts.**
 The rooms are defined once in `backend/rooms.js` and are used by both the API and the validation logic.
 
 ### API reference
@@ -140,7 +140,8 @@ Error responses:
 
 ### Design decisions
 
-- **Server-side validation is the source of truth.** The HTML form has client-side hints, but the API re-checks everything so it is safe to call directly.
+- **Server-side validation is the source of truth.** The form validates in the browser for fast feedback, but the API re-checks everything so it is safe to call directly.
+- **Storage by room:** keying the object by room id makes the conflict check look only at the requested room's bookings.
 - **Overlap rule:** two bookings in the same room on the same date conflict when `newStart < existingEnd && newEnd > existingStart`. Back-to-back bookings (one ends at 11:00, next starts at 11:00) are allowed.
 - **Privacy:** the creator's email is returned only in the `POST` response. The `GET` endpoints omit it because the bookings table is visible to every visitor.
 - **Safe rendering:** the front-end uses `textContent` (not `innerHTML`) for user-supplied data to prevent XSS.
@@ -157,6 +158,8 @@ Error responses:
 `npm test` runs `backend/tests/api.test.js` (13 tests) covering: listing rooms, creating bookings, trimming/normalizing input,
 every validation rule, overlap detection (including allowed adjacent/other-room/other-day cases), filtering and sorting,
 404 handling, malformed JSON, and email privacy.
+
+Front-end checks: the form was also exercised in a headless browser (empty submit, valid booking, overlapping booking, over-capacity, FAQ toggle, mobile menu).
 
 Manual check: start the server, open <http://localhost:8080/roombooking.html>, book a room, then try booking an
 overlapping time to see the conflict message.

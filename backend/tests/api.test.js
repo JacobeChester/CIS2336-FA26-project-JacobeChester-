@@ -1,7 +1,7 @@
 // Run with: npm test   (uses Node's built-in test runner, no extra packages)
 const { test, before, after, beforeEach } = require('node:test');
 const assert = require('node:assert/strict');
-const { app, bookings } = require('../app');
+const { app, resetBookings } = require('../app');
 
 let server;
 let base;
@@ -36,7 +36,7 @@ before(async () => {
   base = `http://127.0.0.1:${server.address().port}`;
 });
 after(() => server.close());
-beforeEach(() => { bookings.length = 0; });
+beforeEach(() => resetBookings());
 
 test('GET /api/rooms returns the 5 rooms', async () => {
   const res = await fetch(`${base}/api/rooms`);

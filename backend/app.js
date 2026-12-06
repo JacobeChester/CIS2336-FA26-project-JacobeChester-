@@ -10,7 +10,7 @@
  *        GET  /api/bookings/:id
  *        POST /api/bookings
  *
- * Bookings are kept in memory (an array) as the project requires, so they
+ * Bookings are kept in memory in a JavaScript object (one array per room) as the project requires, so they
  * reset whenever the server restarts.
  */
 const express = require('express');
@@ -23,8 +23,20 @@ const PORT = process.env.PORT || 8080;
 // ---------------------------------------------------------------------------
 // In-memory storage
 // ---------------------------------------------------------------------------
-const bookings = [];
+// A JavaScript object keyed by room id; each value is that room's array of bookings.
+//   { 'study-a': [ {id, ...}, ... ], 'study-b': [], ... }
+const bookings = {};
+rooms.forEach((r) => { bookings[r.id] = []; });
 let nextId = 1;
+
+/** Flat list of every booking across all rooms. */
+const allBookings = () => Object.values(bookings).flat();
+
+/** Empty the store (used by the tests). */
+function resetBookings() {
+  rooms.forEach((r) => { bookings[r.id] = []; });
+  nextId = 1;
+}
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -69,8 +81,8 @@ function toPublic(b) {
 function findConflict(roomId, date, start, end) {
   const s = toMinutes(start);
   const e = toMinutes(end);
-  return bookings.find(
-    (b) => b.roomId === roomId && b.date === date && s < toMinutes(b.endTime) && e > toMinutes(b.startTime)
+  return bookings[roomId].find(
+    (b) => b.date === date && s < toMinutes(b.endTime) && e > toMinutes(b.startTime)
   );
 }
 
@@ -160,7 +172,7 @@ app.get('/api/bookings', (req, res) => {
   if (date !== undefined && !isRealDate(String(date))) {
     return res.status(400).json({ error: 'Invalid query.', details: ['date must be a real date in YYYY-MM-DD format.'] });
   }
-  const result = bookings
+  const result = allBookings()
     .filter((b) => (room === undefined || b.roomId === room) && (date === undefined || b.date === date))
     .sort((a, b) => a.date.localeCompare(b.date) || a.startTime.localeCompare(b.startTime))
     .map(toPublic);
@@ -170,7 +182,7 @@ app.get('/api/bookings', (req, res) => {
 // Fetch one booking by id.
 app.get('/api/bookings/:id', (req, res) => {
   const id = Number(req.params.id);
-  const booking = bookings.find((b) => b.id === id);
+  const booking = allBookings().find((b) => b.id === id);
   if (!booking) return res.status(404).json({ error: `Booking ${req.params.id} not found.` });
   res.json(toPublic(booking));
 });
@@ -197,7 +209,7 @@ app.post('/api/bookings', (req, res) => {
     roomName: rooms.find((r) => r.id === value.roomId).name,
     createdAt: new Date().toISOString()
   };
-  bookings.push(booking);
+  bookings[booking.roomId].push(booking);
   res.status(201).location(`/api/bookings/${booking.id}`).json(booking);
 });
 
@@ -228,4 +240,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { app, bookings };
+module.exports = { app, bookings, resetBookings };
