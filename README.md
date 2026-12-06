@@ -11,7 +11,6 @@ stores them in memory in a JavaScript object.
 - **Home page** with a JavaScript-generated navigation menu (collapsible on phones), a remote campus image, an embedded OpenStreetMap map, and a Developer Contact section
 - **FAQ page** with 5 collapsible questions
 - **Room booking page** for 5 rooms: loads rooms from the API, validates each field in the browser with inline, accessible error messages, shows which times are already booked for the chosen room and date, submits with `fetch`, shows a confirmation or decline, and lists current bookings (filterable by room)
-- **Reference page** disclosing the AI tool and prompts used
 - **REST API** (Express) with input validation, conflict detection, and consistent JSON errors
 - **Automated tests** for the API using Node's built-in test runner (no extra packages)
 
@@ -23,7 +22,6 @@ project-folder/
 │   ├── index.html          Homepage (dynamic menu, map, developer contact)
 │   ├── FAQ.html            Collapsible FAQ
 │   ├── roombooking.html    Booking form + bookings table
-│   ├── reference.html      AI prompts / references
 │   ├── script.js           Menu, FAQ accordion, booking page logic
 │   └── style.css
 ├── backend/
@@ -166,4 +164,4 @@ overlapping time to see the conflict message.
 
 ## Use of AI
 
-This project was developed with assistance from Claude (Anthropic). See the **Reference** page in the app for the prompts used.
+This project was developed with assistance from Claude (Anthropic).

@@ -6,8 +6,7 @@
 const MENU = [
   { label: 'Home', href: 'index.html' },
   { label: 'FAQ', href: 'FAQ.html' },
-  { label: 'Room Booking', href: 'roombooking.html' },
-  { label: 'Reference', href: 'reference.html' }
+  { label: 'Room Booking', href: 'roombooking.html' }
 ];
 
 function buildMenu() {
